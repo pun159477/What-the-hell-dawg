@@ -1,0 +1,48 @@
+allow_embedding: false
+name: Event Platform - Owner Console
+package_name: EventPlatformAdmin
+runtime_options: {version: 2, client_version: '3'}
+metadata: {title: 'Event Platform - Owner Console'}
+startup: {type: form, module: Dashboard}
+services:
+- source: /runtime/services/tables.yml
+  client_config: {}
+  server_config: {auto_create_missing_columns: true}
+dependencies: []
+db_schema:
+- name: organizers
+  id: 1
+  python_name: organizers
+  columns:
+    c_org_name:   {name: name,            type: string, admin_ui: {order: 0, width: 200}}
+    c_org_email:  {name: email,           type: string, admin_ui: {order: 1, width: 200}}
+    c_org_plan:   {name: plan,            type: string, admin_ui: {order: 2, width: 110}}
+    c_org_rate:   {name: commission_rate, type: number, admin_ui: {order: 3, width: 120}}
+    c_org_status: {name: status,          type: string, admin_ui: {order: 4, width: 110}}
+    c_org_joined: {name: joined,          type: date,   admin_ui: {order: 5, width: 140}}
+  access: {python_name: organizers, server: full, client: none, table_id: 1}
+- name: events
+  id: 2
+  python_name: events
+  columns:
+    c_ev_ref:    {name: ref,            type: string, admin_ui: {order: 0, width: 90}}
+    c_ev_title:  {name: title,          type: string, admin_ui: {order: 1, width: 200}}
+    c_ev_org:    {name: organizer_name, type: string, admin_ui: {order: 2, width: 180}}
+    c_ev_date:   {name: event_date,     type: date,   admin_ui: {order: 3, width: 140}}
+    c_ev_part:   {name: participants,   type: number, admin_ui: {order: 4, width: 120}}
+    c_ev_price:  {name: ticket_price,   type: number, admin_ui: {order: 5, width: 120}}
+    c_ev_gmv:    {name: gmv,            type: number, admin_ui: {order: 6, width: 120}}
+    c_ev_comm:   {name: commission,     type: number, admin_ui: {order: 7, width: 120}}
+    c_ev_status: {name: status,         type: string, admin_ui: {order: 8, width: 120}}
+  access: {python_name: events, server: full, client: none, table_id: 2}
+- name: invoices
+  id: 3
+  python_name: invoices
+  columns:
+    c_in_org:    {name: organizer_name, type: string, admin_ui: {order: 0, width: 180}}
+    c_in_period: {name: period,         type: string, admin_ui: {order: 1, width: 110}}
+    c_in_gmv:    {name: gmv,            type: number, admin_ui: {order: 2, width: 120}}
+    c_in_comm:   {name: commission,     type: number, admin_ui: {order: 3, width: 130}}
+    c_in_status: {name: status,         type: string, admin_ui: {order: 4, width: 110}}
+    c_in_issued: {name: issued,         type: date,   admin_ui: {order: 5, width: 140}}
+  access: {python_name: invoices, server: full, client: none, table_id: 3}
